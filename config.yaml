@@ -1,0 +1,88 @@
+# ── Model configuration ────────────────────────────────────────────────────────
+# Each role: model, provider, base_url, api_key
+#
+# provider choices:
+#   anthropic  — Anthropic API (needs ANTHROPIC_API_KEY)
+#   cursor     — Cursor subscription, no separate key needed (reads from Cursor's local DB)
+#   openai     — OpenAI or any OpenAI-compatible endpoint
+#   ollama     — Local Ollama server (no key, free)
+#
+# Use -i flag to pick models interactively at runtime instead of editing this file.
+# ──────────────────────────────────────────────────────────────────────────────
+
+models:
+
+  # ── Option A: Anthropic ───────────────────────────────────────────────────
+  planner:
+    model: "claude-opus-4-6"
+    provider: "anthropic"
+
+  coder:
+    model: "claude-haiku-4-5-20251001"
+    provider: "anthropic"
+
+  reviewer:
+    model: "claude-sonnet-4-6"
+    provider: "anthropic"
+
+  # ── Option B: Cursor subscription — no separate API key needed ─────────────
+  # Reads your access token from Cursor's local database automatically.
+  # Requires sqlite3 to be installed, or set CURSOR_ACCESS_TOKEN env var.
+  #
+  # planner:
+  #   model: "claude-3-5-sonnet-20241022"
+  #   provider: "cursor"
+  #
+  # coder:
+  #   model: "gpt-4o-mini"
+  #   provider: "cursor"
+  #
+  # reviewer:
+  #   model: "gpt-4o"
+  #   provider: "cursor"
+
+  # ── Option C: Ollama — fully local, no API key ─────────────────────────────
+  # Install: https://ollama.com  then: ollama pull qwen2.5-coder:7b
+  #
+  # planner:
+  #   model: "qwen2.5-coder:32b"
+  #   provider: "ollama"
+  #   base_url: "http://localhost:11434/v1"
+  #
+  # coder:
+  #   model: "qwen2.5-coder:7b"
+  #   provider: "ollama"
+  #   base_url: "http://localhost:11434/v1"
+  #
+  # reviewer:
+  #   model: "qwen2.5-coder:14b"
+  #   provider: "ollama"
+  #   base_url: "http://localhost:11434/v1"
+
+  # ── Option D: mix providers ────────────────────────────────────────────────
+  # planner:
+  #   model: "claude-3-5-sonnet-20241022"
+  #   provider: "cursor"
+  #
+  # coder:
+  #   model: "qwen2.5-coder:7b"
+  #   provider: "ollama"
+  #   base_url: "http://localhost:11434/v1"
+  #
+  # reviewer:
+  #   model: "gpt-4o"
+  #   provider: "cursor"
+
+pipeline:
+  max_coder_workers: 4
+  output_dir: "."
+  max_review_iterations: 3
+
+project:
+  language: "go"
+  framework: ""
+  description: ""
+
+output:
+  verbose: true
+  save_plan: true
